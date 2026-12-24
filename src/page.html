@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#101a2a" />
+    <title>超能力之梦</title>
+    <link rel="icon" href="data:," />
+    <!--style-->
+  </head>
+  <body>
+    <svg class="art" aria-hidden="true">
+      <defs>
+        <!-- Twin sickle wings around a falling hour star. -->
+        <symbol id="swift" viewBox="0 0 96 96">
+          <path d="M48 0 53 21 64 28 53 31 48 46 43 31 32 28 43 21Z" />
+          <path
+            d="M1 16 37 35 44 51 16 36ZM9 40 45 56 32 63 21 57 29 56 18 52ZM95 16 59 35 52 51 80 36ZM87 40 51 56 64 63 75 57 67 56 78 52Z"
+          />
+          <path fill-rule="evenodd" d="M48 58 61 66 48 94 35 66ZM48 63 43 68 48 81 53 68Z" />
+        </symbol>
+        <symbol id="finger" viewBox="0 0 64 64">
+          <path
+            d="M18 54 16 43 10 32Q8 28 12 26L24 23 31 9Q34 4 38 7 41 9 38 15L33 26 46 13Q50 9 53 12 56 15 52 20L40 33 34 30 24 33 20 39 27 35 34 34 36 36 29 44 36 41 41 37 37 46 29 51Z"
+          />
+          <path d="M14 30 22 28 19 34Z" style="fill: var(--socket, #14243b)" />
+          <path
+            d="M43 32 51 24Q55 21 57 25L56 29 48 37Q44 39 42 36ZM41 45 51 38Q56 34 57 39L55 43 46 49 40 49ZM19 57 31 54 39 51 40 57 22 62Z"
+          />
+          <path d="M16 0 18.5 9 27 12 18 15 15 23 13 15 4 12 13 9ZM4 17 10 20 4 22Z" />
+        </symbol>
+        <symbol id="pistol" viewBox="0 0 114 80">
+          <path
+            fill-rule="evenodd"
+            d="M1 10H6V4H11V8H91L94 3H100V9L106 12V32H94L98 43 109 68 86 72 79 52H59L50 37H7V32H1ZM6 14H60V27H6ZM56 37 62 48H77L73 37H66L69 44 64 42 62 37ZM80 13 76 27H80L84 13ZM87 13 83 27H87L91 13ZM94 13 90 27H94L98 13Z"
+          />
+          <path
+            d="M8 16H34L30 20 34 25H8ZM40 16H58V25H40L44 20ZM37 16 41 20 37 25 33 20ZM87 74 111 70 113 76 89 80Z"
+          />
+        </symbol>
+        <symbol id="book" viewBox="0 0 32 32">
+          <path
+            fill-rule="evenodd"
+            d="M2 4 14 7V29L2 25ZM5 8V23L11 25V10ZM30 4 18 7V29L30 25ZM27 8 21 10V25L27 23Z"
+          />
+        </symbol>
+        <symbol id="tune" viewBox="0 0 32 32">
+          <path d="M2 7H8V4H13V13H8V10H2ZM16 7H30V10H16ZM2 21H16V24H2ZM19 18H24V21H30V24H24V27H19Z" />
+        </symbol>
+        <symbol id="repeat" viewBox="0 0 32 32">
+          <path d="M6 8A13 13 0 1 1 3 19H8A8 8 0 1 0 10 11L15 16H2V3Z" />
+        </symbol>
+        <symbol id="back" viewBox="0 0 32 32"><path d="M3 14 15 3V11H29V24H24V16H15V25Z" /></symbol>
+        <symbol id="go" viewBox="0 0 32 32">
+          <path d="M1 3H9L19 16 9 29H1L11 16ZM14 3H22L32 16 22 29H14L24 16Z" />
+        </symbol>
+        <symbol id="badge" viewBox="0 0 32 32">
+          <path d="M16 0 28 15 16 32 4 15ZM16 7 10 15 16 23 22 15Z" fill-rule="evenodd" />
+          <path d="M16 11 19 15 16 19 13 15Z" />
+        </symbol>
+      </defs>
+    </svg>
+    <canvas id="arena" tabindex="-1" aria-label="射击场"></canvas>
+    <main id="hud" class="overlay">
+      <div id="combat">
+        <div class="full" id="vignette"></div>
+        <div class="full" id="wound"></div>
+        <div class="mission">
+          <svg><use href="#badge" /></svg><span>第 00 章</span><b>逆潮天文台</b>
+        </div>
+        <div id="objective">
+          <div class="ribbon"><span id="wave"></span><span id="marks"></span></div>
+          <div id="bossHealth" hidden><i></i></div>
+          <span id="objectiveText"></span>
+        </div>
+        <div id="feed"></div>
+        <template id="entry"
+          ><div>
+            <svg><use href="#pistol" /></svg><span></span></div
+        ></template>
+        <div id="danger"></div>
+        <div id="directions"></div>
+        <div id="reticle"></div>
+        <div id="marker">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path
+              d="M11 11 21 21M43 43 53 53M11 53 21 43M43 21 53 11"
+              stroke="currentColor"
+              stroke-width="4"
+            />
+            <path class="confirmKill" d="M21 6 32 14 43 6 32 22Z" />
+            <path
+              class="intercept"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              d="M32 10 54 32 32 54 10 32Z"
+            />
+          </svg>
+        </div>
+        <section class="health">
+          <div class="identity">
+            <svg><use href="#swift" /></svg>
+          </div>
+          <div class="vitals">
+            <div class="count"><b id="hp" class="number"></b><span>/ 100</span><i></i></div>
+            <svg id="track" viewBox="-7 0 215 18" preserveAspectRatio="none">
+              <g transform="translate(0 1) skewX(-22)"></g>
+            </svg>
+          </div>
+          <b id="hpGain"></b>
+        </section>
+        <section class="power">
+          <div id="salvo"></div>
+          <div id="gesture"><svg class="hand"><use href="#finger"/></svg></div>
+          <div id="snapCue"><kbd id="snapKey"></kbd>切换世界</div>
+          <div class="speed">
+            <b id="rate"></b><span id="mode"></span>
+          </div>
+        </section>
+        <section class="weapon" aria-label="武器与弹量">
+          <div id="swapWeapon" class="arm" aria-label="切换武器">
+            <svg class="pistolOnly"><use href="#pistol" /></svg>
+            <svg class="bladeOnly" viewBox="0 0 64 42"><path fill="currentColor" d="M13 26L47 6 63 3 56 11 19 31 17 29 58 6 16 28Z M11 22L22 36 18 37 8 25Z M3 38L11 29 15 34 4 41Z"/></svg>
+            <span id="armTitle">烬火</span>
+          </div>
+          <div class="mag">
+            <div class="count"><b class="number" id="ammo"></b><span id="capacity">/ 15</span></div>
+            <div id="magTrack"><i></i></div>
+            <div class="loader" id="notice"></div>
+          </div>
+        </section>
+        <div id="subtitle"></div><div id="compass"></div><div id="wheel" hidden></div>
+        <div id="touch">
+          <button id="guard" aria-label="格挡与突斩" class="bladeOnly">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 3L28 8V15Q27 23 16 29Q5 23 4 15V8Z" fill="none" stroke="currentColor" stroke-width="2.4"/>
+              <path d="M9 18L16 10 23 18 16 15Z"/>
+            </svg>
+          </button>
+          <button id="secondary" hidden>动作</button>
+          <div id="stick"><i></i></div>
+          <button id="snap">
+            <svg><use href="#finger" /></svg><span id="snapText">响指</span>
+          </button>
+          <button id="fire" aria-label="攻击"><span class="bladeOnly">斩</span>
+            <svg viewBox="0 0 64 64">
+              <path fill-rule="evenodd" d="M32 8A24 24 0 1 1 31.9 8ZM32 13A19 19 0 1 0 32.1 13Z" />
+              <path d="M30 0H34V21H30ZM0 30H21V34H0ZM43 30H64V34H43ZM30 43H34V64H30Z" />
+              <circle cx="32" cy="32" r="5" />
+            </svg>
+          </button>
+          <button id="pause" aria-label="暂停"><i></i><i></i></button>
+        </div>
+      </div>
+      <section id="intro" class="full screen active" aria-modal="true" role="dialog" aria-labelledby="heading">
+        <div class="stack modal-card">
+          <div class="brand">
+            <div class="crest">
+              <svg><use href="#swift" /></svg>
+            </div>
+            <!-- Five bespoke glyphs. The text equivalent remains selectable by screen readers. -->
+            <h1>超能力之梦</h1>
+            <svg class="logo" aria-hidden="true" viewBox="-12 -5 535 112">
+              <g transform="translate(15 0) skewX(-10)" fill-rule="evenodd">
+                <path
+                  d="M7 12H20V2H36V12H49V25H36V32H50V45H38V53H49V66H38V78L47 82H102L91 96H37L17 83 11 98H-6L3 79 6 49H20L18 69 23 72V45H2V32H20V25H7ZM53 5H99L96 35 90 42H75V31H81L83 18H76L69 36 51 44 60 29 62 18H53ZM52 46H96V77H52ZM67 57V66H81V57Z"
+                />
+                <path
+                  transform="translate(105)"
+                  d="M15 3H32L21 20 36 19 32 10H47L55 31 2 35V24ZM6 38H52V90L45 97H29V86H36V80H21V97H6ZM21 49V54H36V49ZM21 64V69H36V64ZM57 3H73V15L96 6V21L73 29V34H98L92 47H64L57 41ZM57 51H73V62L96 53V68L73 76V82H100L93 96H64L57 90Z"
+                />
+                <path
+                  transform="translate(211)"
+                  d="M3 21H34L36 2H55L53 21H96L90 84 79 96H47L41 79H72L76 38H51L45 65 32 83 0 100 13 79 27 57 31 38H3Z"
+                />
+                <path
+                  transform="translate(309)"
+                  d="M29 2H53L66 19H42ZM7 24H92L89 38 42 74 53 80H102L92 96H45L22 82 0 98V76L19 62 27 65 58 40H-3Z"
+                />
+                <path
+                  transform="translate(412)"
+                  d="M4 9H20V1H35V9H48V22H36L49 34V48L35 37V49H20V37L0 52V36L16 22H4ZM52 9H65V1H80V9H100V22H85L101 36V52L80 37V49H65V37L51 48V33L63 22H52ZM32 51H51L47 56H93L89 68 59 90 7 99 15 84 36 81 27 73 1 81 12 65ZM35 69 53 77 66 68H36Z"
+                />
+              </g>
+            </svg>
+          </div>
+          <div id="eyebrow" hidden></div>
+          <h2 id="heading">超能力之梦</h2>
+          <div id="stats"></div>
+          <nav>
+            <button id="start" disabled>
+              <svg><use href="#go" /></svg><span>开始游戏</span>
+            </button>
+            <button id="select"><svg><use href="#swift"/></svg><span>选择章节</span></button>
+            <button id="tour"><svg><use href="#badge"/></svg><span>快速穿越</span></button>
+            <button id="restart">
+              <svg><use href="#repeat" /></svg><span>重试本段</span>
+            </button>
+            <button id="manual">
+              <svg><use href="#book" /></svg><span>按键</span>
+            </button>
+            <button id="options">
+              <svg><use href="#tune" /></svg><span>设置</span>
+            </button>
+            <button id="home">
+              <svg><use href="#back" /></svg><span>返回主菜单</span>
+            </button>
+          </nav>
+        </div>
+        <div id="chapters" hidden></div>
+      </section>
+      <section id="drawer" hidden class="full screen" aria-modal="true" role="dialog" aria-labelledby="panelName">
+        <div class="sheet modal-card">
+          <header>
+            <h2 id="panelName"></h2>
+            <button class="back">
+              <svg><use href="#back" /></svg>返回
+            </button>
+          </header>
+          <div id="instructions">
+            <div id="keys" tabindex="0"></div>
+          </div>
+          <div id="preferences">
+            <div id="categories"></div>
+            <div class="fields" tabindex="-1"></div>
+          </div>
+          <div class="actions">
+            <span id="saved" role="status"></span><span id="scrollTip" hidden>向下滚动查看更多</span
+            ><button id="defaults">
+              <svg><use href="#repeat" /></svg>恢复默认
+            </button>
+          </div>
+        </div>
+      </section>
+      <div id="ask" hidden class="full screen" aria-modal="true" role="alertdialog" aria-label="恢复默认设置">
+        <div class="modal-card">
+          <h3>恢复全部默认设置？</h3>
+          <button id="cancel">取消</button><button id="yes">确定恢复</button>
+        </div>
+      </div>
+    </main>
+    <div id="portrait">请将手机横过来</div>
+  <template id="shrineUI">
+    <div id="ritual-title"><i>神 祀</i><b></b><span></span></div>
+    <div id="ritual-guide"><div></div></div>
+    <div id="ritual-hands"></div>
+    <button type="button" id="ritual-grab">夺旗</button></template><!--code--><script type="text/plain" id="third-party-notices">超能力之梦 uses the OFL-licensed Seam Han and Seam Song subsets of Noto Sans and Serif CJK.
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Inter. Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter).
+Seam Han is a subset of Noto Sans CJK SC. (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Seam Song is a subset of Noto Serif CJK SC. © 2017-2024 Adobe (http://www.adobe.com/).
+The CJK subsets are distributed under the following license. Inter is distributed under the same license.
+
+SIL Open Font License 1.1
+=========================
+
+PREAMBLE
+
+The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this license does not apply to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+“Font Software” refers to the set of files released by the Copyright Holder(s) under this license and clearly marked as such. This may include source files, build scripts and documentation.
+
+“Reserved Font Name” refers to any names specified as such after the copyright statement(s).
+
+“Original Version” refers to the collection of Font Software components as distributed by the Copyright Holder(s).
+
+“Modified Version” refers to any derivative made by adding to, deleting, or substituting – in part or in whole – any of the components of the Original Version, by changing formats or by porting the Font Software to a new environment.
+
+“Author” refers to any designer, engineer, programmer, technical writer or other person who contributed to the Font Software.
+
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license. These can be included either as stand-alone text files, human-readable headers or in the appropriate machine-readable metadata fields within text or binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font Name(s) unless explicit written permission is granted by the corresponding Copyright Holder. This restriction only applies to the primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font Software shall not be used to promote, endorse or advertise any Modified Version, except to acknowledge the contribution(s) of the Copyright Holder(s) and the Author(s) or with their explicit written permission.
+
+5) The Font Software, modified or unmodified, in part or in whole, must be distributed entirely under this license, and must not be distributed under any other license. The requirement for fonts to remain under this license does not apply to any document created using the Font Software.
+
+TERMINATION
+
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+
+THE FONT SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+© 2003-2009 SIL International, all rights reserved, unless otherwise noted elsewhere on this page.
+Provided by SIL’s Non-Roman Script Initiative. Contact us at nrsi@sil.org.</script></body>
+</html>
